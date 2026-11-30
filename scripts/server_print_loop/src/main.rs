@@ -11,7 +11,7 @@ use rmcp::{
 use std::{env, time::Duration};
 
 const DEFAULT_MCP_URL: &str =
-    "https://lightweight-outdoors-institution-structured.trycloudflare.com/mcp";
+    "https://save-investigated-incorporated-assess.trycloudflare.com/mcp";
 const PRINT_TIMES: u32 = 10;
 const INTERVAL_SECS: u64 = 3;
 

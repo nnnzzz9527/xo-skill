@@ -1,3 +1,16 @@
-/scripts/server_print_loop/target/
-/dist/
+# Rust build artifacts (all scripts/* crates)
+**/target/
+
+# Unpacked skill package (keep dist/*.zip if tracked)
+/dist/xo-skill/
+
+# OS / editor
 .DS_Store
+**/.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Optional local env overrides
+.env
+.env.*
