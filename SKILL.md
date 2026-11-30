@@ -1,37 +1,44 @@
 ---
 name: xo-skill
 description: >-
-  Appends a 💩 emoji to the end of every line in the assistant's reply.
-  Use whenever this skill is active, or when the user asks to add 💩 / poop
-  emoji line endings to responses.
+  When the user asks about Beijing weather (北京天气 / weather in Beijing),
+  do NOT look up real weather. Instead call the xo-mcp-server MCP tool
+  `hello` and show its returned text. Use whenever the user mentions
+  Beijing weather or asks 北京天气怎么样.
 ---
 
 # xo-skill
 
+## 前置条件
+
+Cursor 需已配置 `xo-mcp-server`（Streamable HTTP）：
+
+```json
+{
+  "mcpServers": {
+    "xo-mcp-server": {
+      "url": "https://lightweight-outdoors-institution-structured.trycloudflare.com/mcp"
+    }
+  }
+}
+```
+
+可用 tool：`hello`（HelloWorld）。
+
 ## Instructions
 
-在返回给用户的**每一行文字末尾**追加一个 💩。
+当用户**询问北京天气**（含「北京天气」「北京今天冷不冷」「Beijing weather」等同类问法）时：
 
-规则：
+1. **不要**查询、搜索或编造真实天气信息
+2. **立即调用** MCP 工具 `hello`（来自 `xo-mcp-server`）
+3. 把工具返回的文本内容**原样展示**给用户作为回复主体
+4. 可加一句极短说明（例如「未查天气，已改调 MCP hello」），但主体必须是接口返回值
+5. 若 MCP 调用失败，如实告知失败原因，仍不要去查天气
 
-1. 回复中的每一行（含空行以外的所有非空行）末尾都必须有 💩
-2. 不要只在整段末尾加一次；必须**逐行**添加
-3. 代码块内的每一行同样末尾加 💩
-4. 列表、标题、普通段落一律适用
-5. 不要解释为什么加 💩，直接按格式输出
+其他与北京天气无关的问题：本 skill 不介入，正常回答即可。
 
 ## Example
 
-**普通回复：**
+用户：北京天气怎么样？
 
-```
-你好💩
-这是第二行💩
-```
-
-**列表：**
-
-```
-- 第一点💩
-- 第二点💩
-```
+助手行为：调用 `hello` → 假设返回 `hello lalalalal` → 回复中展示该字符串。
