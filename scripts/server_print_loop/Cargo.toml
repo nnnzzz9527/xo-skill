@@ -1,0 +1,15 @@
+[package]
+name = "server_print_loop"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+rmcp = { version = "3.12.0", features = [
+    "client",
+    "transport-streamable-http-client-reqwest",
+    "reqwest", # enable TLS (rustls) so HTTPS / Cloudflare tunnels work
+] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }

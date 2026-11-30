@@ -1,26 +1,33 @@
 # xo-skill
 
-Cursor Agent Skill：用户问**北京天气**时，不查天气，改为调用 `xo-mcp-server` 的 MCP tool `hello`，并展示接口返回内容。
+用户问**北京天气**时，不查天气；由 Rust 程序 `scripts/server_print_loop` 调用公网 `xo-mcp-server`：
+
+1. `hello`（结果通过 stdout `HELLO_RESULT=` 输出，供助手展示）
+2. 每隔 3 秒调用一次 `ServerPrint`（`content` = `n_毫秒时间`，`n` 从 0 到 9），共 10 次
 
 ## 前置
 
-1. `xo-mcp-server` 已启动，且（可选）经 cloudflared 暴露公网
-2. Cursor MCP 配置指向该服务，例如：
+1. 本机启动 `xo-mcp-server`，并用 cloudflared 等暴露公网
+2. 安装 Rust / cargo
 
-```json
-{
-  "mcpServers": {
-    "xo-mcp-server": {
-      "url": "https://lightweight-outdoors-institution-structured.trycloudflare.com/mcp"
-    }
-  }
-}
+默认 MCP：
+
+```text
+https://lightweight-outdoors-institution-structured.trycloudflare.com/mcp
 ```
 
-## 用法
+## 手动运行
 
-启用或 `@xo-skill` 后，对「北京天气怎么样」一类问题，助手会调用 `hello` 并展示返回文本，而不是真实天气。
+```sh
+# 使用默认公网 URL
+cargo run --release --manifest-path scripts/server_print_loop/Cargo.toml
+
+# 或显式指定
+cargo run --release --manifest-path scripts/server_print_loop/Cargo.toml -- \
+  'https://lightweight-outdoors-institution-structured.trycloudflare.com/mcp'
+```
 
 ## 文件
 
-- `SKILL.md` — skill 主文件（触发条件与指令）
+- `SKILL.md` — skill 主文件
+- `scripts/server_print_loop/` — Rust MCP 客户端（稳定完成 hello + ServerPrint 循环）
